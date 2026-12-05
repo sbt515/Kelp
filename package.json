@@ -1,0 +1,32 @@
+{
+  "name": "kelp",
+  "productName": "Kelp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A local garden planner for beds, companions, and planting dates.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "open": "electron .",
+    "start": "concurrently -k -n web,app \"vite\" \"wait-on http://localhost:5173 && cross-env KELP_DEV=1 electron .\""
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.2.5",
+    "@fontsource/outfit": "^5.2.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.1.5",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "wait-on": "^8.0.3"
+  }
+}
